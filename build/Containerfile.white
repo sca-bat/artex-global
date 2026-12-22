@@ -1,0 +1,3 @@
+FROM ghcr.io/jiwoochris/artex-global:dsml-guard
+RUN apt-get update && apt-get install -y --no-install-recommends openssh-client tcpdump iproute2     && rm -rf /var/lib/apt/lists/*
+LABEL artex.patch="dsml-guard+white-tools"
