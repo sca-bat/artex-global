@@ -61,4 +61,4 @@ require (
 	modernc.org/memory v1.11.0 // indirect
 )
 
-replace github.com/Autumn-27/norma => github.com/sca-bat/norma v0.4.4-sca1
+replace github.com/Autumn-27/norma => github.com/sca-bat/norma v0.4.4-sca2
