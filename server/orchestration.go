@@ -495,6 +495,7 @@ func (s *Server) seedOrchestrationTools() {
 	s.seedWorkerReadbackRebind()  // 修复旧迁移误删：把 search_all_worker_traces/get_worker_trace/node_detail 补绑回 worker(一次性)
 	s.seedAutoReportFindingBinding()
 	s.unbindGoalMetDefault()
+	s.rebindProveGoalDefault()
 	s.reseedGoalsPrompt()             // goals 提示词加入「抽操作约束」步 → 旧库追加一版新默认(一次性)
 	s.reseedMainAgentPrompt()         // mainagent 提示词加入「目标达成后 add_intent 反问是否建目标」(一次性)
 	s.reseedPlannerPrompt()           // planner 提示词:重写「0 意图」正当理由 + 加量化验收核对(一次性)
@@ -558,6 +559,22 @@ func (s *Server) unbindGoalMetDefault() {
 	}
 	if err := s.m.pg.RemoveAgentFromTool("planner", "goal_met"); err != nil {
 		log.Printf("[tools] failed to unbind goal_met from planner: %v", err)
+		return
+	}
+	_ = s.m.pg.SetSetting(flag, "true")
+}
+
+// rebindProveGoalDefault repairs DBs where prove_goal was unbound, either by the
+// former sca-bat default or manually. Without this tool the planner can finish
+// every intent while goals stay open forever and the task never completes. The
+// setting flag makes this a one-time repair: a later UI unbinding is preserved.
+func (s *Server) rebindProveGoalDefault() {
+	const flag = "prove_goal_rebind_default_v1"
+	if v, _, _ := s.m.pg.GetSetting(flag); v == "true" {
+		return
+	}
+	if err := s.m.pg.AddAgentToToolBinding("planner", []string{"prove_goal"}); err != nil {
+		log.Printf("[tools] failed to rebind prove_goal to planner: %v", err)
 		return
 	}
 	_ = s.m.pg.SetSetting(flag, "true")

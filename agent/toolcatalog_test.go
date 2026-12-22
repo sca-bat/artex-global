@@ -46,6 +46,31 @@ func TestBuiltinToolSeeds(t *testing.T) {
 	}
 }
 
+func TestGoalClosureDefaults(t *testing.T) {
+	byKey := map[string]ToolSeed{}
+	for _, seed := range BuiltinToolSeeds() {
+		byKey[seed.Key] = seed
+	}
+	prove, ok := byKey["prove_goal"]
+	if !ok {
+		t.Fatal("prove_goal missing from catalog")
+	}
+	plannerBound := false
+	for _, agent := range prove.Agents {
+		if agent == "planner" {
+			plannerBound = true
+		}
+	}
+	if !plannerBound {
+		t.Errorf("prove_goal agents = %v, want planner bound so goals can be proven", prove.Agents)
+	}
+	if goalMet, ok := byKey["goal_met"]; !ok {
+		t.Error("goal_met missing from catalog")
+	} else if len(goalMet.Agents) != 0 {
+		t.Errorf("goal_met agents = %v, want unbound by default", goalMet.Agents)
+	}
+}
+
 // TestDecorateToolInjectsDefaults verifies a schema "default" fills a missing param
 // before the underlying handler runs, and an explicitly-provided value is kept.
 func TestDecorateToolInjectsDefaults(t *testing.T) {
