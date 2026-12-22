@@ -13,10 +13,10 @@ import (
 // Repo 是发布源。写死而不是做成配置项：更新源可配等于给任何能改配置的人一条
 // 远程代码执行通道，对一个渗透测试平台来说这个口子开不得。
 //
-// Autumn-27/artex 已不可达（GitHub 返回 404），自更新链路因此一直是坏的。
-// 本仓库自身的发行版发布在 jiwoochris/artex-global，与 docker-compose.yml 里
-// 的镜像源一致；这里改为指向它。
-const Repo = "jiwoochris/artex-global"
+// Autumn-27/artex 已不可达（GitHub 返回 404）。sca-bat/artex-global est le fork
+// maintenu par Butterfly Training (ex-jiwoochris/artex-global) : les releases et
+// les images dhcr.io/sca-bat/artex-global y sont publiées par la CI du fork.
+const Repo = "sca-bat/artex-global"
 
 // latestURL 是 GitHub 的"最新正式版"接口。它会自动跳过 prerelease 和 draft。
 const latestURL = "https://api.github.com/repos/" + Repo + "/releases/latest"

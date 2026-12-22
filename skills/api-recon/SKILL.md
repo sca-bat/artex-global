@@ -5,6 +5,10 @@ description: Use this skill when collecting website API endpoints.
 
 # API Recon (Frontend Interface Reconnaissance)
 
+> **Infra context (Butterfly Training fleet)** — before scanning, read [INFRA-CONTEXT.md](../INFRA-CONTEXT.md):
+> fleet groups and scope, known-unreachable hosts, and the **2-week rule** (a host unreachable for
+> 2 weeks → try another user, then consider it decommissioned and out of scan scope).
+
 Under the **authorized** premise, discover as completely as possible: **backend APIs** (paths, methods, parameters, response bodies), **frontend routes**, **UI function trigger points** (Tabs, modals, table operations, etc.).
 
 ---
