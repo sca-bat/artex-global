@@ -1,0 +1,3 @@
+FROM 3bf27b43ee430a778b82c67368e7daac7f8830d029b985f8086f88ef30f89200
+COPY dist/amd64/artex /app/artex
+LABEL artex.patch=dsml-guard
