@@ -774,6 +774,26 @@ func (s *Server) seedReporterAgent() {
 	}); err != nil {
 		log.Printf("[reporter] failed to bind tools: %v", err)
 	}
+	// sca-bat: bind the reporter to a Mistral 5 profile when one is configured,
+	// so findings reports are written by the newest Mistral model by default
+	// instead of whatever the global default profile is. No-op when no
+	// Mistral 5 profile exists: the agent then keeps the global default.
+	// Operators can still rebind the agent to another profile in the UI.
+	if profiles, err := s.m.pg.ListProfiles(); err != nil {
+		log.Printf("[reporter] failed to list profiles for Mistral 5 binding: %v", err)
+	} else {
+		for _, p := range profiles {
+			if strings.Contains(strings.ToLower(p.Model), "mistral-5") {
+				id := p.ID
+				if err := s.m.pg.SetAgentLLMProfile("reporter", &id); err != nil {
+					log.Printf("[reporter] failed to bind Mistral 5 profile %d: %v", id, err)
+				} else {
+					log.Printf("[reporter] bound to Mistral 5 profile %d (%s / %s)", id, p.Name, p.Model)
+				}
+				break
+			}
+		}
+	}
 	// 触发器：report_finding 被调用即触发（工具返回 "finding recorded: <id>" 带上 finding_id，
 	// 任务 id 也在触发消息里）。
 	if _, err := s.m.pg.CreateTrigger(&db.AgentTrigger{

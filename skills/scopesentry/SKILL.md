@@ -5,6 +5,10 @@ description: Manage the ScopeSentry security scanning platform via MCP (projects
 
 # ScopeSentry MCP User Guide
 
+> **Infra context (Butterfly Training fleet)** — before scanning, read [INFRA-CONTEXT.md](../INFRA-CONTEXT.md):
+> fleet groups and scope, known-unreachable hosts, and the **2-week rule** (a host unreachable for
+> 2 weeks → try another user, then consider it decommissioned and out of scan scope).
+
 For users with a **deployed ScopeSentry instance**. Connect via Cursor (or another MCP client) to the platform, no local source code needed.
 
 ## 1. Prerequisites
